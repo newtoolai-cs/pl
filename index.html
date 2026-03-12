@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Personal Loans - Up to $250K</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Sans+3:wght@400;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #3d1a2e;
+    --navy-light: #5c2a45;
+    --gold: #c5a96a;
+    --gold-light: #d4be8a;
+    --gold-bg: #c8b88a;
+    --bg: #f0e4e8;
+    --bg-light: #f5ecf0;
+    --text-dark: #3d1a2e;
+    --text-body: #4a2a3d;
+    --slider-track: #e0d0d6;
+    --slider-fill: #c4688a;
+    --pink: #b5446e;
+    --pink-light: #d4718f;
+    --pink-deep: #8a2a52;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif;
+    background: #ccc;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 1 / 1;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  }
+
+  /* ===== TOP NAVY BANNER ===== */
+  .top-banner {
+    background: var(--pink-deep);
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .banner-text {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .logo-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--pink-light);
+    border-radius: 50%;
+  }
+
+  .logo-text {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 20px;
+    color: white;
+  }
+
+  .logo-text span:first-child {
+    font-weight: 800;
+    color: var(--pink-light);
+  }
+
+  .logo-text span:nth-child(2) {
+    font-weight: 400;
+  }
+
+  .logo-sub {
+    font-size: 10px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    vertical-align: super;
+  }
+
+  /* ===== MAIN CONTENT AREA ===== */
+  .main {
+    padding: 28px 32px 0;
+  }
+
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--pink);
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+  }
+
+  /* ===== ANIMATED CHECKLIST ===== */
+  .checklist {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    opacity: 0;
+    transform: translateX(-15px);
+    animation: checkFadeIn 0.4s ease-out forwards;
+  }
+
+  .check-item:nth-child(1) { animation-delay: 0.3s; }
+  .check-item:nth-child(2) { animation-delay: 0.5s; }
+  .check-item:nth-child(3) { animation-delay: 0.7s; }
+  .check-item:nth-child(4) { animation-delay: 0.9s; }
+
+  @keyframes checkFadeIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .check-mark {
+    color: var(--pink);
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .check-text {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.4;
+  }
+
+  /* ===== LOAN AMOUNT DISPLAY ===== */
+  .amount-section {
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .amount-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--pink-deep);
+    letter-spacing: -0.5px;
+    transition: color 0.2s;
+  }
+
+  /* ===== INTERACTIVE SLIDER ===== */
+  .slider-section {
+    margin-top: 10px;
+    padding: 0 4px;
+  }
+
+  .slider-track {
+    position: relative;
+    width: 100%;
+    height: 8px;
+    background: var(--slider-track);
+    border-radius: 4px;
+    cursor: pointer;
+    overflow: visible;
+  }
+
+  .slider-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink-deep), var(--slider-fill));
+    border-radius: 4px;
+    transition: width 0.05s;
+  }
+
+  .slider-thumb {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, #c88aaa, #d0a0b8, #a8889a);
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25), inset 0 1px 3px rgba(255,255,255,0.4);
+    cursor: grab;
+    transition: transform 0.15s, box-shadow 0.15s;
+    z-index: 5;
+  }
+
+  .slider-thumb:active {
+    cursor: grabbing;
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.35);
+  }
+
+  .slider-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding: 0 2px;
+  }
+
+  .slider-label {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-dark);
+  }
+
+  /* ===== CTA BUTTON ===== */
+  .cta-section {
+    margin-top: 22px;
+    text-align: center;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--pink);
+    color: #fff;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 48px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(181, 68, 110, 0.3);
+    transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+  }
+
+  .cta-btn:hover {
+    background: var(--pink-deep);
+    box-shadow: 0 6px 20px rgba(138, 42, 82, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .cta-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* ===== ANIMATED SLIDER ARROW HINT ===== */
+  .arrow-hint {
+    text-align: center;
+    margin-top: 14px;
+    margin-bottom: -4px;
+    animation: arrowBounce 1.5s ease-in-out infinite;
+  }
+
+  .arrow-hint svg {
+    width: 32px;
+    height: 32px;
+    opacity: 0.55;
+    transition: opacity 0.3s;
+  }
+
+  .arrow-hint.hidden svg {
+    opacity: 0;
+  }
+
+  @keyframes arrowBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* ===== DISCLAIMER FOOTER ===== */
+  .disclaimer {
+    margin-top: 18px;
+    padding: 0 32px 16px;
+    font-size: 10px;
+    font-weight: 400;
+    color: rgba(74, 42, 61, 0.5);
+    line-height: 1.5;
+  }
+
+  /* ===== MOBILE RESPONSIVE ===== */
+  @media (max-width: 500px) {
+    .container { aspect-ratio: auto; height: 100vh; }
+    .title { font-size: 38px; }
+    .banner-text { font-size: 18px; }
+    .check-text { font-size: 16px; }
+    .amount-value { font-size: 36px; }
+    .cta-btn { font-size: 17px; padding: 14px 36px; }
+    .main { padding: 20px 24px 0; }
+    .top-banner { padding: 14px 24px; }
+    .disclaimer { padding: 0 24px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Top Navy Banner with logo -->
+  <div class="top-banner">
+    <div class="banner-text">UP TO $250K</div>
+    <div class="logo">
+      <div class="logo-dot"></div>
+      <div class="logo-text">
+        <span>bhg</span><span>financial</span><span class="logo-sub">™</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <!-- Hero Title -->
+    <div class="title">Personal Loans</div>
+
+    <!-- Animated Checklist -->
+    <div class="checklist">
+      <div class="check-item">
+        <span class="check-mark">✓</span>
+        <span class="check-text">Fully online process</span>
+      </div>
+      <div class="check-item">
+        <span class="check-mark">✓</span>
+        <span class="check-text">Fast approval</span>
+      </div>
+      <div class="check-item">
+        <span class="check-mark">✓</span>
+        <span class="check-text">Money straight to account</span>
+      </div>
+      <div class="check-item">
+        <span class="check-mark">✓</span>
+        <span class="check-text">Affordable terms up to 10 years</span>
+      </div>
+    </div>
+
+    <!-- Animated Arrow Hint pointing to slider -->
+    <div class="arrow-hint" id="arrowHint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#b5446e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+
+    <!-- Dynamic Amount Display -->
+    <div class="amount-section">
+      <div class="amount-value" id="amountDisplay">$20,000</div>
+    </div>
+
+    <!-- Interactive Loan Slider -->
+    <div class="slider-section">
+      <div class="slider-track" id="sliderTrack">
+        <div class="slider-fill" id="sliderFill"></div>
+        <div class="slider-thumb" id="sliderThumb"></div>
+      </div>
+      <div class="slider-labels">
+        <span class="slider-label">$20,000</span>
+        <span class="slider-label">$250,000</span>
+      </div>
+    </div>
+
+    <!-- Call-to-Action Button -->
+    <div class="cta-section">
+      <button class="cta-btn" id="ctaBtn">CHECK YOUR RATE</button>
+    </div>
+  </div>
+
+  <!-- Legal Disclaimer -->
+  <div class="disclaimer">
+    *Personal Loan Repayment Example: A $59,755 personal loan with a 7-year term and an APR of 17.2% would require 84 monthly payments of $1,228.<br>
+    For California Residents: BHG Financial loans made or arranged pursuant to a California Financing Law license - Number 603G493
+  </div>
+</div>
+
+<script>
+  // ===== SLIDER LOGIC =====
+  const track = document.getElementById('sliderTrack');
+  const fill = document.getElementById('sliderFill');
+  const thumb = document.getElementById('sliderThumb');
+  const display = document.getElementById('amountDisplay');
+
+  const MIN = 20000;
+  const MAX = 250000;
+  let currentValue = MIN;
+  let isDragging = false;
+
+  function formatCurrency(n) {
+    return '$' + n.toLocaleString('en-US');
+  }
+
+  function setSlider(pct) {
+    pct = Math.max(0, Math.min(1, pct));
+    currentValue = Math.round((MIN + (MAX - MIN) * pct) / 1000) * 1000;
+    const displayPct = (currentValue - MIN) / (MAX - MIN);
+
+    fill.style.width = (displayPct * 100) + '%';
+    thumb.style.left = (displayPct * 100) + '%';
+    display.textContent = formatCurrency(currentValue);
+  }
+
+  function getTrackPct(clientX) {
+    const rect = track.getBoundingClientRect();
+    return (clientX - rect.left) / rect.width;
+  }
+
+  // === Mouse Events ===
+  thumb.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    e.preventDefault();
+  });
+
+  track.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    setSlider(getTrackPct(e.clientX));
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    setSlider(getTrackPct(e.clientX));
+  });
+
+  document.addEventListener('mouseup', () => {
+    isDragging = false;
+  });
+
+  // === Touch Events ===
+  thumb.addEventListener('touchstart', (e) => {
+    isDragging = true;
+    e.preventDefault();
+  }, { passive: false });
+
+  track.addEventListener('touchstart', (e) => {
+    isDragging = true;
+    setSlider(getTrackPct(e.touches[0].clientX));
+  }, { passive: true });
+
+  document.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    setSlider(getTrackPct(e.touches[0].clientX));
+  }, { passive: true });
+
+  document.addEventListener('touchend', () => {
+    isDragging = false;
+  });
+
+  // Initialize slider at minimum — manual interaction only
+  setSlider(0);
+
+  // Hide arrow hint on first slider interaction
+  const arrowHint = document.getElementById('arrowHint');
+  function hideArrow() {
+    arrowHint.classList.add('hidden');
+  }
+  track.addEventListener('mousedown', hideArrow);
+  thumb.addEventListener('mousedown', hideArrow);
+  track.addEventListener('touchstart', hideArrow);
+  thumb.addEventListener('touchstart', hideArrow);
+</script>
+
+</body>
+</html>
